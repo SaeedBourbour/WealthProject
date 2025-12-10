@@ -1,0 +1,421 @@
+/**
+ * Narvest Admin - Complete Django Admin Override
+ * Removes all default Django admin styling
+ * Material Design custom implementation
+ */
+
+/* ============================================
+   Remove Default Django Styles
+   ============================================ */
+#header,
+#branding,
+#user-tools,
+#content-main,
+.module,
+.module table,
+.object-tools,
+.breadcrumbs {
+    /* Reset all default styles */
+    background: none;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ============================================
+   Header Override
+   ============================================ */
+#header {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    padding: 0;
+    height: auto;
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+#user-tools {
+    color: white;
+}
+
+#user-tools a:link,
+#user-tools a:visited {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+#user-tools a:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* ============================================
+   Breadcrumbs Override
+   ============================================ */
+.breadcrumbs {
+    background: #ffffff;
+    padding: 12px 24px;
+    margin: 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 14px;
+}
+
+.breadcrumbs a {
+    color: #1976d2;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   Object Tools Override
+   ============================================ */
+.object-tools {
+    margin: 16px;
+    padding: 0;
+    float: none;
+}
+
+.object-tools li {
+    list-style: none;
+    margin: 0 0 8px 0;
+    display: inline-block;
+}
+
+.object-tools a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.object-tools a:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transform: translateY(-1px);
+}
+
+.object-tools a.addlink {
+    background: #388e3c;
+}
+
+.object-tools a.addlink:hover {
+    background: #2e7d32;
+}
+
+/* ============================================
+   Module Override
+   ============================================ */
+.module {
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 16px;
+    overflow: hidden;
+}
+
+.module h2 {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 16px 24px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+}
+
+.module table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.module th {
+    background: #f5f5f5;
+    color: #1976d2;
+    padding: 12px 16px;
+    text-align: right;
+    font-weight: 500;
+    font-size: 14px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.module td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.module tr:last-child td {
+    border-bottom: none;
+}
+
+.module a {
+    color: #1976d2;
+    text-decoration: none;
+}
+
+.module a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   Messages Override
+   ============================================ */
+.messagelist {
+    margin: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.messagelist li {
+    padding: 16px 24px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+}
+
+.messagelist .success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-right: 4px solid #388e3c;
+}
+
+.messagelist .error {
+    background: #ffebee;
+    color: #c62828;
+    border-right: 4px solid #d32f2f;
+}
+
+.messagelist .warning {
+    background: #fff3e0;
+    color: #e65100;
+    border-right: 4px solid #f57c00;
+}
+
+.messagelist .info {
+    background: #e3f2fd;
+    color: #1565c0;
+    border-right: 4px solid #1976d2;
+}
+
+/* ============================================
+   Dashboard Override
+   ============================================ */
+.dashboard .module {
+    margin-bottom: 24px;
+}
+
+.dashboard .module table th {
+    width: 200px;
+}
+
+/* ============================================
+   Delete Confirmation Override
+   ============================================ */
+.delete-confirmation {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.delete-confirmation h1 {
+    color: #d32f2f;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.delete-confirmation ul {
+    background: #ffebee;
+    padding: 16px;
+    border-radius: 8px;
+    margin: 16px 0;
+    border-right: 4px solid #d32f2f;
+}
+
+.delete-confirmation form {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.delete-confirmation input[type="submit"] {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.delete-confirmation input[type="submit"].default {
+    background: #d32f2f;
+    color: white;
+    border: none;
+}
+
+.delete-confirmation input[type="submit"]:not(.default) {
+    background: #ffffff;
+    color: #1976d2;
+    border: 2px solid #1976d2;
+}
+
+/* ============================================
+   Login Page Override
+   ============================================ */
+.login {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login #header {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+
+.login #content {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    padding: 40px;
+    max-width: 400px;
+    width: 100%;
+}
+
+.login #content h1 {
+    color: #1976d2;
+    font-size: 24px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.login form {
+    margin-top: 24px;
+}
+
+.login .form-row {
+    margin-bottom: 20px;
+}
+
+.login .form-row label {
+    color: #1976d2;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.login .form-row input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.login .form-row input:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+}
+
+.login .submit-row {
+    margin-top: 24px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.login .submit-row input {
+    width: 100%;
+    padding: 14px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.login .submit-row input:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ============================================
+   Responsive Overrides
+   ============================================ */
+@media (max-width: 768px) {
+    .object-tools {
+        margin: 12px;
+    }
+    
+    .object-tools li {
+        display: block;
+        margin-bottom: 8px;
+    }
+    
+    .object-tools a {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .module {
+        margin: 12px;
+    }
+    
+    .delete-confirmation {
+        margin: 12px;
+        padding: 16px;
+    }
+}
+
+/* ============================================
+   Remove Django Admin Icons
+   ============================================ */
+.addlink::before,
+.changelink::before,
+.deletelink::before {
+    display: none;
+}
+
+/* Use Material Icons instead */
+.addlink .material-symbols-outlined,
+.changelink .material-symbols-outlined,
+.deletelink .material-symbols-outlined {
+    font-size: 18px;
+    vertical-align: middle;
+}
+

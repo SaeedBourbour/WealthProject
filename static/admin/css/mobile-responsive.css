@@ -1,0 +1,825 @@
+/**
+ * Narvest Admin - Mobile-First Responsive Design
+ * Material Design inspired mobile-optimized admin interface
+ * Google-level UX standards
+ */
+
+/* ============================================
+   CSS Variables (Material Design Colors)
+   ============================================ */
+:root {
+    --primary-color: #1976d2;
+    --primary-dark: #1565c0;
+    --primary-light: #42a5f5;
+    --secondary-color: #dc004e;
+    --accent-color: #00acc1;
+    --background: #f5f5f5;
+    --surface: #ffffff;
+    --text-primary: #212121;
+    --text-secondary: #757575;
+    --divider: #e0e0e0;
+    --error: #d32f2f;
+    --success: #388e3c;
+    --warning: #f57c00;
+    --shadow-1: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-2: 0 4px 8px rgba(0,0,0,0.15);
+    --shadow-3: 0 8px 16px rgba(0,0,0,0.2);
+    --border-radius: 8px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --touch-target: 48px;
+}
+
+/* ============================================
+   Base Mobile Optimizations
+   ============================================ */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* ============================================
+   Mobile Header - Override with Modern Design
+   ============================================ */
+.mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    min-height: 64px;
+}
+
+.mobile-menu-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 16px;
+    cursor: pointer;
+    border-radius: 0;
+    width: 56px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.mobile-menu-toggle:active {
+    background: rgba(255,255,255,0.2);
+    transform: scale(0.95);
+}
+
+.mobile-menu-toggle .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.mobile-header #site-name {
+    flex: 1;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 0 16px;
+    letter-spacing: 0.3px;
+}
+
+.mobile-header #site-name a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mobile-header #site-name .material-symbols-outlined {
+    font-size: 26px;
+}
+
+.mobile-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+}
+
+.mobile-logout {
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: rgba(255,255,255,0.1);
+}
+
+.mobile-logout:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.mobile-logout:active {
+    background: rgba(255,255,255,0.2);
+    transform: scale(0.95);
+}
+
+.mobile-logout .material-symbols-outlined {
+    font-size: 24px;
+}
+
+/* ============================================
+   Mobile Navigation Drawer
+   ============================================ */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2000;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.mobile-nav.active {
+    pointer-events: all;
+}
+
+.mobile-nav-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mobile-nav.active .mobile-nav-overlay {
+    opacity: 1;
+}
+
+.mobile-nav-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 85%;
+    max-width: 320px;
+    height: 100%;
+    background: var(--surface);
+    box-shadow: var(--shadow-3);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.mobile-nav.active .mobile-nav-content {
+    transform: translateX(0);
+}
+
+.mobile-nav-header {
+    background: var(--primary-color);
+    color: white;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+}
+
+.mobile-nav-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.mobile-nav-close {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 50%;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.mobile-nav-close:active {
+    background: rgba(255,255,255,0.1);
+    transform: scale(0.95);
+}
+
+.mobile-nav-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ============================================
+   Tables - Mobile Responsive
+   ============================================ */
+@media (max-width: 768px) {
+    #result_list {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        display: block;
+        width: 100%;
+    }
+    
+    #result_list table {
+        min-width: 600px;
+        border-collapse: collapse;
+    }
+    
+    #result_list th,
+    #result_list td {
+        padding: 12px 8px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+    
+    /* Card-based layout for small screens */
+    .mobile-card-view {
+        display: none;
+    }
+    
+    @media (max-width: 480px) {
+        .mobile-card-view {
+            display: block;
+        }
+        
+        #result_list {
+            display: none;
+        }
+        
+        .mobile-card {
+            background: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-1);
+            border: 1px solid var(--divider);
+        }
+        
+        .mobile-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--divider);
+        }
+        
+        .mobile-card-title {
+            font-weight: 500;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+        
+        .mobile-card-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .mobile-card-field {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--divider);
+        }
+        
+        .mobile-card-field:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-card-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .mobile-card-value {
+            color: var(--text-primary);
+            font-size: 14px;
+            text-align: left;
+        }
+    }
+}
+
+/* ============================================
+   Forms - Mobile Optimized
+   ============================================ */
+@media (max-width: 768px) {
+    .form-row {
+        display: block;
+        margin-bottom: 16px;
+    }
+    
+    .form-row > div {
+        width: 100% !important;
+        margin-bottom: 12px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 16px; /* Prevents zoom on iOS */
+        border: 1px solid var(--divider);
+        border-radius: var(--border-radius);
+        background: var(--surface);
+        transition: var(--transition);
+        -webkit-appearance: none;
+        appearance: none;
+    }
+    
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+    }
+    
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+    
+    .help {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 4px;
+    }
+    
+    /* Fieldsets */
+    fieldset {
+        border: 1px solid var(--divider);
+        border-radius: var(--border-radius);
+        padding: 16px;
+        margin-bottom: 16px;
+        background: var(--surface);
+    }
+    
+    fieldset legend {
+        font-weight: 500;
+        padding: 0 8px;
+        color: var(--primary-color);
+    }
+    
+    /* Collapsible fieldsets */
+    .collapse {
+        margin-top: 8px;
+    }
+    
+    .collapse summary {
+        cursor: pointer;
+        padding: 12px;
+        background: var(--background);
+        border-radius: var(--border-radius);
+        font-weight: 500;
+        user-select: none;
+        -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+    }
+    
+    .collapse summary:active {
+        background: var(--divider);
+    }
+}
+
+/* ============================================
+   Buttons - Touch Optimized
+   ============================================ */
+@media (max-width: 768px) {
+    .button,
+    input[type="submit"],
+    .submit-row input,
+    a.button {
+        min-height: var(--touch-target);
+        min-width: var(--touch-target);
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: 500;
+        border-radius: var(--border-radius);
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: var(--shadow-1);
+        -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+    }
+    
+    .button:active,
+    input[type="submit"]:active,
+    .submit-row input:active {
+        transform: scale(0.98);
+        box-shadow: var(--shadow-1);
+    }
+    
+    .default,
+    input[type="submit"].default,
+    .submit-row input.default {
+        background: var(--primary-color);
+        color: white;
+    }
+    
+    .default:hover,
+    .default:active {
+        background: var(--primary-dark);
+    }
+    
+    .button.delete {
+        background: var(--error);
+        color: white;
+    }
+    
+    .button.delete:hover,
+    .button.delete:active {
+        background: #c62828;
+    }
+    
+    .submit-row {
+        position: sticky;
+        bottom: 0;
+        background: var(--surface);
+        padding: 16px;
+        box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    
+    .submit-row input {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+/* ============================================
+   FAB (Floating Action Button)
+   ============================================ */
+.mobile-fab-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+}
+
+.mobile-fab {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    box-shadow: var(--shadow-3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+
+.mobile-fab:active {
+    transform: scale(0.95);
+}
+
+.mobile-fab .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.mobile-fab.active {
+    transform: rotate(45deg);
+    background: var(--error);
+}
+
+.mobile-fab-menu {
+    position: absolute;
+    bottom: 72px;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 200px;
+}
+
+.mobile-fab.active + .mobile-fab-menu {
+    display: flex;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-fab-item {
+    background: var(--surface);
+    color: var(--text-primary);
+    padding: 16px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+    -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+
+.mobile-fab-item:active {
+    transform: scale(0.98);
+    box-shadow: var(--shadow-1);
+}
+
+.mobile-fab-item .material-symbols-outlined {
+    color: var(--primary-color);
+}
+
+/* ============================================
+   Messages & Alerts
+   ============================================ */
+@media (max-width: 768px) {
+    .messagelist {
+        margin: 16px;
+        padding: 0;
+        list-style: none;
+    }
+    
+    .messagelist li {
+        padding: 16px;
+        margin-bottom: 12px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow-1);
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .messagelist .success {
+        background: #e8f5e9;
+        color: var(--success);
+        border-left: 4px solid var(--success);
+    }
+    
+    .messagelist .error {
+        background: #ffebee;
+        color: var(--error);
+        border-left: 4px solid var(--error);
+    }
+    
+    .messagelist .warning {
+        background: #fff3e0;
+        color: var(--warning);
+        border-left: 4px solid var(--warning);
+    }
+    
+    .messagelist .info {
+        background: #e3f2fd;
+        color: var(--primary-color);
+        border-left: 4px solid var(--primary-color);
+    }
+}
+
+/* ============================================
+   Pagination
+   ============================================ */
+@media (max-width: 768px) {
+    .paginator {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 16px;
+        justify-content: center;
+    }
+    
+    .paginator a,
+    .paginator span {
+        min-width: var(--touch-target);
+        min-height: var(--touch-target);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 12px;
+        border-radius: var(--border-radius);
+        text-decoration: none;
+    }
+    
+    .paginator a {
+        background: var(--surface);
+        color: var(--primary-color);
+        box-shadow: var(--shadow-1);
+    }
+    
+    .paginator a:active {
+        transform: scale(0.95);
+    }
+    
+    .paginator .this-page {
+        background: var(--primary-color);
+        color: white;
+    }
+}
+
+/* ============================================
+   Filters & Search
+   ============================================ */
+@media (max-width: 768px) {
+    #changelist-filter {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 85%;
+        max-width: 320px;
+        height: 100%;
+        background: var(--surface);
+        box-shadow: var(--shadow-3);
+        transform: translateX(100%);
+        transition: transform 0.3s;
+        z-index: 1500;
+        overflow-y: auto;
+        padding: 16px;
+    }
+    
+    #changelist-filter.active {
+        transform: translateX(0);
+    }
+    
+    #changelist-search {
+        margin: 16px;
+    }
+    
+    #changelist-search input {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 16px;
+        border-radius: var(--border-radius);
+        border: 1px solid var(--divider);
+    }
+}
+
+/* ============================================
+   Inlines
+   ============================================ */
+@media (max-width: 768px) {
+    .inline-group {
+        margin-bottom: 24px;
+        border: 1px solid var(--divider);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+    }
+    
+    .inline-group h2 {
+        background: var(--background);
+        padding: 12px 16px;
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+    }
+    
+    .inline-related {
+        padding: 16px;
+    }
+    
+    .add-row {
+        margin-top: 12px;
+    }
+}
+
+/* ============================================
+   Badges & Status Indicators
+   ============================================ */
+@media (max-width: 768px) {
+    /* Ensure badges are readable on mobile */
+    span[style*="background-color"] {
+        display: inline-block;
+        padding: 4px 8px !important;
+        border-radius: 4px;
+        font-size: 12px !important;
+        line-height: 1.4;
+        min-width: 60px;
+        text-align: center;
+    }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+.mobile-only {
+    display: none;
+}
+
+.desktop-only {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mobile-only {
+        display: block;
+    }
+    
+    .desktop-only {
+        display: none;
+    }
+}
+
+/* ============================================
+   Loading States
+   ============================================ */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--divider);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+    .mobile-header,
+    .mobile-fab-container,
+    .mobile-nav,
+    .submit-row {
+        display: none !important;
+    }
+}
+

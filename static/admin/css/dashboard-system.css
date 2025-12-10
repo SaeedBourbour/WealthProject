@@ -1,0 +1,513 @@
+/**
+ * Narvest Admin - Premium Dashboard System
+ * Modern mobile banking inspired design
+ * Dark theme with donut charts and trend indicators
+ */
+
+/* ============================================
+   Dashboard Container - Full Width
+   ============================================ */
+#content {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #0a0e27;
+    min-height: calc(100vh - 64px);
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #0a0e27;
+}
+
+/* ============================================
+   Dashboard Header - Stats Overview
+   ============================================ */
+.dashboard-header {
+    width: 100%;
+    background: linear-gradient(135deg, #1a1f3a 0%, #0f1429 100%);
+    padding: var(--md-space-6, 24px);
+    margin: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--md-space-4, 16px);
+}
+
+.dashboard-stat-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: var(--md-radius-lg, 16px);
+    padding: var(--md-space-5, 20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all var(--md-transition-base, 250ms);
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #1976d2, #20c997);
+    opacity: 0;
+    transition: opacity var(--md-transition-base, 250ms);
+}
+
+.dashboard-stat-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.dashboard-stat-card:hover::before {
+    opacity: 1;
+}
+
+.dashboard-stat-label {
+    font-size: var(--md-font-size-sm, 14px);
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+    margin-bottom: var(--md-space-2, 8px);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dashboard-stat-value {
+    font-size: var(--md-font-size-2xl, 24px);
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: var(--md-space-2, 8px);
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-2, 8px);
+}
+
+.dashboard-stat-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--md-space-1, 4px);
+    font-size: var(--md-font-size-xs, 12px);
+    font-weight: 600;
+    padding: var(--md-space-1, 4px) var(--md-space-2, 8px);
+    border-radius: var(--md-radius-sm, 8px);
+}
+
+.dashboard-stat-trend.up {
+    background: rgba(40, 167, 69, 0.2);
+    color: #28a745;
+}
+
+.dashboard-stat-trend.down {
+    background: rgba(220, 53, 69, 0.2);
+    color: #dc3545;
+}
+
+.dashboard-stat-trend::before {
+    content: "↑";
+    font-size: 10px;
+}
+
+.dashboard-stat-trend.down::before {
+    content: "↓";
+}
+
+/* ============================================
+   Donut Chart Container
+   ============================================ */
+.dashboard-charts {
+    width: 100%;
+    padding: var(--md-space-6, 24px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--md-space-6, 24px);
+}
+
+.dashboard-chart-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: var(--md-radius-lg, 16px);
+    padding: var(--md-space-6, 24px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all var(--md-transition-base, 250ms);
+}
+
+.dashboard-chart-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.dashboard-chart-title {
+    font-size: var(--md-font-size-lg, 18px);
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: var(--md-space-5, 20px);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-donut-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto var(--md-space-5, 20px);
+}
+
+.dashboard-donut-chart {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.dashboard-donut-segment {
+    fill: none;
+    stroke-width: 20;
+    stroke-linecap: round;
+    transition: all var(--md-transition-base, 250ms);
+    cursor: pointer;
+}
+
+.dashboard-donut-segment:hover {
+    opacity: 0.8;
+    stroke-width: 22;
+}
+
+.dashboard-donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.dashboard-donut-value {
+    font-size: var(--md-font-size-2xl, 24px);
+    color: #ffffff;
+    font-weight: 700;
+    display: block;
+}
+
+.dashboard-donut-label {
+    font-size: var(--md-font-size-sm, 14px);
+    color: rgba(255,255,255,0.6);
+    margin-top: var(--md-space-1, 4px);
+}
+
+.dashboard-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md-space-3, 12px);
+    margin-top: var(--md-space-5, 20px);
+}
+
+.dashboard-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-3, 12px);
+    padding: var(--md-space-2, 8px);
+    border-radius: var(--md-radius-sm, 8px);
+    transition: background var(--md-transition-fast, 150ms);
+}
+
+.dashboard-legend-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.dashboard-legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dashboard-legend-label {
+    flex: 1;
+    color: rgba(255,255,255,0.9);
+    font-size: var(--md-font-size-sm, 14px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-legend-value {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: var(--md-font-size-sm, 14px);
+    white-space: nowrap;
+}
+
+/* ============================================
+   Trend Chart Container
+   ============================================ */
+.dashboard-trend-container {
+    width: 100%;
+    height: 200px;
+    margin-top: var(--md-space-5, 20px);
+    position: relative;
+}
+
+.dashboard-trend-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.dashboard-trend-line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: all var(--md-transition-base, 250ms);
+}
+
+.dashboard-trend-area {
+    opacity: 0.2;
+    transition: opacity var(--md-transition-base, 250ms);
+}
+
+.dashboard-trend-point {
+    fill: #ffffff;
+    stroke-width: 2;
+    transition: all var(--md-transition-base, 250ms);
+    cursor: pointer;
+}
+
+.dashboard-trend-point:hover {
+    r: 6;
+    filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* ============================================
+   App Modules - Modern Card Style
+   ============================================ */
+.dashboard .module {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: var(--md-radius-lg, 16px);
+    padding: 0;
+    margin: var(--md-space-6, 24px);
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    transition: all var(--md-transition-base, 250ms);
+}
+
+.dashboard .module:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.dashboard .module h2 {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: #ffffff;
+    padding: var(--md-space-5, 20px) var(--md-space-6, 24px);
+    margin: 0;
+    font-size: var(--md-font-size-lg, 18px);
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--md-space-4, 16px);
+}
+
+.dashboard .module h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.dashboard .module table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+}
+
+.dashboard .module th {
+    padding: var(--md-space-4, 16px) var(--md-space-6, 24px);
+    text-align: right;
+    font-weight: 600;
+    font-size: var(--md-font-size-sm, 14px);
+    color: rgba(255,255,255,0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+}
+
+.dashboard .module td {
+    padding: var(--md-space-4, 16px) var(--md-space-6, 24px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+    font-size: var(--md-font-size-sm, 14px);
+    transition: background var(--md-transition-fast, 150ms);
+}
+
+.dashboard .module tr:hover td {
+    background: rgba(255,255,255,0.05);
+}
+
+.dashboard .module tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard .module a {
+    color: #42a5f5;
+    text-decoration: none;
+    transition: color var(--md-transition-fast, 150ms);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--md-space-1, 4px);
+}
+
+.dashboard .module a:hover {
+    color: #66bb6a;
+    text-decoration: underline;
+}
+
+.dashboard .module a::after {
+    content: "→";
+    font-size: 12px;
+    opacity: 0.7;
+    transition: transform var(--md-transition-fast, 150ms);
+}
+
+.dashboard .module a:hover::after {
+    transform: translateX(-2px);
+}
+
+/* ============================================
+   Dashboard Link Button (All Pages)
+   ============================================ */
+.dashboard-link-container {
+    position: fixed;
+    bottom: var(--md-space-6, 24px);
+    left: var(--md-space-6, 24px);
+    z-index: 1000;
+}
+
+.dashboard-link-button {
+    display: flex;
+    align-items: center;
+    gap: var(--md-space-2, 8px);
+    padding: var(--md-space-3, 12px) var(--md-space-5, 20px);
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: var(--md-radius-full, 9999px);
+    font-weight: 600;
+    font-size: var(--md-font-size-sm, 14px);
+    box-shadow: 0 4px 16px rgba(25, 118, 210, 0.4);
+    transition: all var(--md-transition-base, 250ms);
+    white-space: nowrap;
+}
+
+.dashboard-link-button:hover {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+    box-shadow: 0 6px 20px rgba(25, 118, 210, 0.5);
+    transform: translateY(-2px);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.dashboard-link-button::before {
+    content: "📊";
+    font-size: 18px;
+}
+
+/* ============================================
+   Empty State
+   ============================================ */
+.dashboard-empty {
+    text-align: center;
+    padding: var(--md-space-12, 48px) var(--md-space-6, 24px);
+    color: rgba(255,255,255,0.6);
+}
+
+.dashboard-empty-icon {
+    font-size: 64px;
+    margin-bottom: var(--md-space-4, 16px);
+    opacity: 0.5;
+}
+
+.dashboard-empty-title {
+    font-size: var(--md-font-size-xl, 20px);
+    color: rgba(255,255,255,0.9);
+    margin-bottom: var(--md-space-2, 8px);
+    font-weight: 600;
+}
+
+.dashboard-empty-text {
+    font-size: var(--md-font-size-base, 16px);
+    color: rgba(255,255,255,0.6);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 1024px) {
+    .dashboard-header {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-link-container {
+        bottom: var(--md-space-4, 16px);
+        left: var(--md-space-4, 16px);
+    }
+    
+    .dashboard-link-button {
+        padding: var(--md-space-2, 8px) var(--md-space-4, 16px);
+        font-size: var(--md-font-size-xs, 12px);
+    }
+    
+    .dashboard-link-button span {
+        display: none;
+    }
+}
+
+/* ============================================
+   Loading States
+   ============================================ */
+.dashboard-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--md-space-12, 48px);
+    color: rgba(255,255,255,0.6);
+}
+
+.dashboard-loading::after {
+    content: "";
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top-color: #1976d2;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+

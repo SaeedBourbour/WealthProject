@@ -1,0 +1,729 @@
+/**
+ * Narvest Admin - Modern Card-Based Forms
+ * E-commerce style card layout inspired by modern UI
+ * Mobile-first responsive design
+ */
+
+/* ============================================
+   Main Layout - Card Based
+   ============================================ */
+#content {
+    background: #f8f9fa;
+    padding: 0;
+    min-height: 100vh;
+}
+
+#content-main {
+    padding: 0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   Form Container - Card Style
+   ============================================ */
+#content form {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 32px;
+    margin: 24px;
+    border: 1px solid #e9ecef;
+}
+
+@media (max-width: 768px) {
+    #content form {
+        margin: 16px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+}
+
+/* ============================================
+   Form Rows - Card Sections
+   ============================================ */
+.form-row {
+    margin-bottom: 32px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.form-row:hover {
+    border-color: #1976d2;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.08);
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        padding: 16px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+}
+
+/* ============================================
+   Labels - Modern Style
+   ============================================ */
+.form-row label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #212529;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    text-transform: none;
+}
+
+.form-row label.required::after {
+    content: " *";
+    color: #dc3545;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+/* ============================================
+   Input Fields - Card Style
+   ============================================ */
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="password"],
+.form-row input[type="number"],
+.form-row input[type="date"],
+.form-row input[type="time"],
+.form-row input[type="datetime-local"],
+.form-row input[type="url"],
+.form-row input[type="tel"],
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff;
+    color: #212529;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    line-height: 1.5;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+    background: #ffffff;
+    transform: translateY(-1px);
+}
+
+.form-row input:disabled,
+.form-row select:disabled,
+.form-row textarea:disabled {
+    background: #f8f9fa;
+    color: #6c757d;
+    cursor: not-allowed;
+    border-color: #dee2e6;
+    opacity: 0.7;
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder {
+    color: #adb5bd;
+    opacity: 1;
+}
+
+/* ============================================
+   Select Dropdown - Enhanced
+   ============================================ */
+.form-row select {
+    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%231976d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 16px center;
+    background-size: 16px;
+    padding-right: 18px;
+    padding-left: 44px;
+    cursor: pointer;
+}
+
+.form-row select:focus {
+    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 12.5L10 7.5L15 12.5' stroke='%231976d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ============================================
+   Checkboxes & Radio - Card Style
+   ============================================ */
+.checkbox-row,
+.radio-row {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    margin: 8px 0;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.checkbox-row:hover,
+.radio-row:hover {
+    background: #e9ecef;
+    border-color: #1976d2;
+    transform: translateX(-4px);
+}
+
+.checkbox-row input[type="checkbox"]:checked ~ label,
+.radio-row input[type="radio"]:checked ~ label {
+    color: #1976d2;
+    font-weight: 600;
+}
+
+.checkbox-row input[type="checkbox"]:checked,
+.radio-row input[type="radio"]:checked {
+    border-color: #1976d2;
+    background: #1976d2;
+}
+
+.checkbox-row input[type="checkbox"]:checked + label::before,
+.radio-row input[type="radio"]:checked + label::before {
+    background: #1976d2;
+}
+
+/* ============================================
+   Fieldsets - Card Groups
+   ============================================ */
+fieldset {
+    border: none;
+    margin: 32px 0;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+fieldset.module {
+    margin: 24px;
+}
+
+@media (max-width: 768px) {
+    fieldset.module {
+        margin: 16px;
+        border-radius: 12px;
+    }
+}
+
+fieldset.module h2 {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 20px 28px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+fieldset.module h2::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+}
+
+fieldset.module h3 {
+    background: #f8f9fa;
+    color: #1976d2;
+    padding: 16px 28px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 2px solid #e9ecef;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+fieldset .form-row {
+    padding: 24px 28px;
+    margin: 0;
+    border-bottom: 1px solid #f1f3f5;
+    background: #ffffff;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+fieldset .form-row:hover {
+    background: #f8f9fa;
+    border-color: #e9ecef;
+    box-shadow: none;
+}
+
+fieldset .form-row:last-child {
+    border-bottom: none;
+}
+
+fieldset.collapse {
+    margin-top: 24px;
+}
+
+fieldset.collapse h2 {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 56px;
+    transition: background 0.3s;
+}
+
+fieldset.collapse h2:hover {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+}
+
+fieldset.collapse h2::after {
+    content: "▼";
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+fieldset.collapsed h2::after {
+    transform: translateY(-50%) rotate(-90deg);
+}
+
+fieldset.collapsed .form-row {
+    display: none;
+}
+
+/* ============================================
+   Inline Forms - Card Style
+   ============================================ */
+.inline-group {
+    margin: 32px 0;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+.inline-group .tabular {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.inline-group h2 {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 20px 28px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+}
+
+.inline-related {
+    padding: 24px 28px;
+    border-bottom: 1px solid #f1f3f5;
+    background: #ffffff;
+    transition: all 0.3s;
+}
+
+.inline-related:hover {
+    background: #f8f9fa;
+}
+
+.inline-related:last-child {
+    border-bottom: none;
+}
+
+.inline-related h3 {
+    color: #1976d2;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e9ecef;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.add-row {
+    padding: 20px 28px;
+    background: #f8f9fa;
+    text-align: center;
+    border-top: 1px solid #e9ecef;
+}
+
+.add-row a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+}
+
+.add-row a:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+    transform: translateY(-2px);
+}
+
+.add-row a:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   Submit Buttons - Card Footer
+   ============================================ */
+.submit-row {
+    position: sticky;
+    bottom: 0;
+    background: #ffffff;
+    padding: 20px 32px;
+    margin: 0;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    z-index: 100;
+    border-top: 2px solid #e9ecef;
+    border-radius: 16px 16px 0 0;
+}
+
+@media (max-width: 768px) {
+    .submit-row {
+        padding: 16px 20px;
+        flex-direction: column;
+        border-radius: 12px 12px 0 0;
+    }
+}
+
+.submit-row input,
+.submit-row a,
+.submit-row button {
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    letter-spacing: 0.3px;
+}
+
+.submit-row input.default,
+.submit-row button.default {
+    background: #1976d2;
+    color: white;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+.submit-row input.default:hover,
+.submit-row button.default:hover {
+    background: #1565c0;
+    box-shadow: 0 6px 16px rgba(25, 118, 210, 0.4);
+    transform: translateY(-2px);
+}
+
+.submit-row input.default:active,
+.submit-row button.default:active {
+    transform: translateY(0);
+}
+
+.submit-row input[type="submit"]:not(.default),
+.submit-row button:not(.default) {
+    background: #ffffff;
+    color: #1976d2;
+    border: 2px solid #1976d2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.submit-row input[type="submit"]:not(.default):hover,
+.submit-row button:not(.default):hover {
+    background: #e3f2fd;
+    border-color: #1565c0;
+    color: #1565c0;
+    transform: translateY(-2px);
+}
+
+.submit-row .deletelink {
+    background: #dc3545;
+    color: white;
+    margin-right: auto;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.submit-row .deletelink:hover {
+    background: #c82333;
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .submit-row input,
+    .submit-row button,
+    .submit-row a {
+        width: 100%;
+        margin: 0;
+    }
+    
+    .submit-row .deletelink {
+        margin-right: 0;
+        order: -1;
+    }
+}
+
+/* ============================================
+   Help Text & Errors - Card Style
+   ============================================ */
+.help,
+.help-block {
+    font-size: 13px;
+    color: #6c757d;
+    margin-top: 8px;
+    line-height: 1.6;
+    display: block;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-right: 3px solid #1976d2;
+    border-radius: 8px;
+}
+
+.help ul {
+    margin: 8px 0 0 0;
+    padding-right: 20px;
+}
+
+.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+}
+
+.errorlist li {
+    color: #dc3545;
+    font-size: 13px;
+    padding: 12px 16px;
+    background: #fff5f5;
+    border-right: 4px solid #dc3545;
+    border-radius: 8px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.errorlist li::before {
+    content: "⚠";
+    font-size: 16px;
+}
+
+.field-box.errors input,
+.field-box.errors select,
+.field-box.errors textarea {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+.field-box.errors input:focus,
+.field-box.errors select:focus,
+.field-box.errors textarea:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+}
+
+/* ============================================
+   Readonly Fields - Subtle Style
+   ============================================ */
+.readonly {
+    background: #f8f9fa !important;
+    color: #495057 !important;
+    cursor: not-allowed;
+    border-color: #dee2e6 !important;
+    opacity: 0.9;
+}
+
+.readonly label {
+    color: #6c757d;
+}
+
+/* ============================================
+   File Upload - Card Style
+   ============================================ */
+input[type="file"] {
+    padding: 16px;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+input[type="file"]:hover {
+    border-color: #1976d2;
+    background: #e3f2fd;
+}
+
+input[type="file"]:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+}
+
+.file-upload-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: #1976d2;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(25, 118, 210, 0.2);
+}
+
+.file-upload-button:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   Textarea - Enhanced
+   ============================================ */
+textarea {
+    min-height: 140px;
+    resize: vertical;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+}
+
+/* ============================================
+   Mobile Optimizations
+   ============================================ */
+@media (max-width: 768px) {
+    .form-row {
+        padding: 16px;
+    }
+    
+    fieldset .form-row {
+        padding: 16px 20px;
+    }
+    
+    .inline-related {
+        padding: 16px 20px;
+    }
+    
+    .inline-group h2,
+    fieldset.module h2 {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+    
+    .add-row {
+        padding: 16px 20px;
+    }
+    
+    .add-row a {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .datetime {
+        flex-direction: column;
+    }
+    
+    .datetime input {
+        width: 100%;
+    }
+    
+    /* Stack form rows on mobile */
+    .form-row > div {
+        width: 100% !important;
+        margin-bottom: 16px;
+    }
+}
+
+/* ============================================
+   Success States
+   ============================================ */
+.field-box.success input,
+.field-box.success select,
+.field-box.success textarea {
+    border-color: #28a745;
+    background: #f0fff4;
+}
+
+.field-box.success input:focus,
+.field-box.success select:focus,
+.field-box.success textarea:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1);
+}
+
+/* ============================================
+   Loading States
+   ============================================ */
+.form-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.form-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid #e9ecef;
+    border-top-color: #1976d2;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+

@@ -1,0 +1,109 @@
+{% load i18n %}
+
+<div class="actions custom-actions-panel">
+    <div class="action-select-wrapper">
+        <label for="action-select">{% trans "Action:" %}</label>
+        <select name="action" id="action-select" required>
+            <option value="">---------</option>
+            {% for action in actions %}
+                <option value="{{ action.0 }}">{{ action.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="action-button" title="{% trans 'Run the selected action' %}">
+        <span class="material-symbols-outlined">play_arrow</span>
+        {% trans "Go" %}
+    </button>
+</div>
+
+<style>
+.custom-actions-panel {
+    background: #ffffff;
+    padding: 16px 24px;
+    margin: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.action-select-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.action-select-wrapper label {
+    font-weight: 500;
+    color: #1976d2;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.action-select-wrapper select {
+    flex: 1;
+    padding: 10px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-select-wrapper select:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+}
+
+.action-button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.action-button:hover {
+    background: #1565c0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+.action-button .material-symbols-outlined {
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .custom-actions-panel {
+        flex-direction: column;
+    }
+    
+    .action-select-wrapper {
+        width: 100%;
+    }
+    
+    .action-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+

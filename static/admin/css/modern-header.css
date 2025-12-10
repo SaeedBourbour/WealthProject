@@ -1,0 +1,313 @@
+/**
+ * Narvest Admin - Modern Header Design
+ * Material Design inspired header
+ */
+
+/* ============================================
+   Header Override - Modern Design
+   ============================================ */
+#header {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 0;
+    height: auto;
+    min-height: 64px;
+    border: none;
+}
+
+#header #branding {
+    padding: 0;
+    margin: 0;
+    float: none;
+}
+
+#branding h1,
+#branding h1 a:link,
+#branding h1 a:visited {
+    color: white;
+    font-weight: 600;
+    font-size: 20px;
+    text-decoration: none;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    letter-spacing: 0.3px;
+    transition: opacity 0.2s;
+}
+
+#branding h1 a:hover {
+    opacity: 0.9;
+}
+
+#branding h1::before {
+    content: "🏦";
+    font-size: 24px;
+    display: inline-block;
+}
+
+#user-tools {
+    padding: 0 24px;
+    margin: 0;
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    font-size: 14px;
+}
+
+#user-tools::before {
+    display: none;
+}
+
+#user-tools a:link,
+#user-tools a:visited {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#user-tools a:hover {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    transform: translateY(-1px);
+}
+
+#user-tools strong {
+    color: white;
+    font-weight: 600;
+}
+
+/* ============================================
+   Mobile Header - Enhanced
+   ============================================ */
+.mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    color: white;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    min-height: 64px;
+}
+
+.mobile-menu-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 16px;
+    cursor: pointer;
+    border-radius: 0;
+    width: 56px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.mobile-menu-toggle:active {
+    background: rgba(255,255,255,0.2);
+    transform: scale(0.95);
+}
+
+.mobile-menu-toggle .material-symbols-outlined {
+    font-size: 28px;
+}
+
+.mobile-header #site-name {
+    flex: 1;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 0 16px;
+    letter-spacing: 0.3px;
+}
+
+.mobile-header #site-name a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mobile-header #site-name .material-symbols-outlined {
+    font-size: 26px;
+}
+
+.mobile-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+}
+
+.mobile-logout {
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: rgba(255,255,255,0.1);
+}
+
+.mobile-logout:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.mobile-logout:active {
+    background: rgba(255,255,255,0.2);
+    transform: scale(0.95);
+}
+
+.mobile-logout .material-symbols-outlined {
+    font-size: 24px;
+}
+
+/* ============================================
+   Breadcrumbs - Modern Style
+   ============================================ */
+.breadcrumbs {
+    background: #ffffff;
+    padding: 16px 24px;
+    margin: 0;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.breadcrumbs a {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.breadcrumbs a:hover {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.breadcrumbs .separator {
+    color: #adb5bd;
+    margin: 0 4px;
+    font-weight: 300;
+}
+
+.breadcrumbs strong {
+    color: #212529;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .breadcrumbs {
+        padding: 12px 16px;
+        font-size: 13px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+    
+    .breadcrumbs a {
+        padding: 2px 6px;
+    }
+}
+
+/* ============================================
+   Object Tools - Header Style
+   ============================================ */
+.object-tools {
+    margin: 0;
+    padding: 16px 24px;
+    float: none;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border-bottom: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.object-tools li {
+    list-style: none;
+    margin: 0;
+}
+
+.object-tools a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+    letter-spacing: 0.3px;
+}
+
+.object-tools a:hover {
+    background: #1565c0;
+    box-shadow: 0 6px 16px rgba(25, 118, 210, 0.4);
+    transform: translateY(-2px);
+}
+
+.object-tools a:active {
+    transform: translateY(0);
+}
+
+.object-tools a.addlink {
+    background: #28a745;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.object-tools a.addlink:hover {
+    background: #218838;
+    box-shadow: 0 6px 16px rgba(40, 167, 69, 0.4);
+}
+
+@media (max-width: 768px) {
+    .object-tools {
+        padding: 12px 16px;
+        flex-direction: column;
+    }
+    
+    .object-tools a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+

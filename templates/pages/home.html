@@ -1,0 +1,161 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}ناروست - پلتفرم جامع رفاه کارکنان{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1>پلتفرم جامع رفاه کارکنان</h1>
+        <p>
+            مدیریت یکپارچه حقوق و دستمزد، سرمایه‌گذاری، خدمات بانکی و اعتبارات 
+            برای سازمان‌ها و کارکنان
+        </p>
+        <div>
+            <a href="/admin/" class="btn btn-primary">
+                <span class="material-icons">dashboard</span>
+                ورود به پنل مدیریت
+            </a>
+            <a href="#features" class="btn btn-outline">
+                <span class="material-icons">info</span>
+                اطلاعات بیشتر
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+    <div class="container">
+        <h2 class="section-title">ماژول‌های اصلی پلتفرم</h2>
+        <p class="section-subtitle">ناروست با معماری Porto Pattern و Django توسعه یافته است</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon hrm">
+                    <span class="material-icons">badge</span>
+                </div>
+                <h3>منابع انسانی (HRM)</h3>
+                <p>
+                    مدیریت کارکنان، حقوق و دستمزد، مرخصی‌ها، حضور و غیاب، 
+                    رفاهیات و درخواست مساعده (EWA)
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon wealth">
+                    <span class="material-icons">trending_up</span>
+                </div>
+                <h3>مدیریت ثروت (Wealth)</h3>
+                <p>
+                    پرتفولیو سرمایه‌گذاری، صندوق‌های درآمد ثابت و سهامی،
+                    طلا، رمزارز و هدف‌گذاری پس‌انداز
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon banking">
+                    <span class="material-icons">account_balance</span>
+                </div>
+                <h3>خدمات بانکی (Banking)</h3>
+                <p>
+                    کیف پول دیجیتال، کارت فیزیکی و مجازی،
+                    انتقال وجه (ساتنا، پایا، پل) و کارت به کارت
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon credit">
+                    <span class="material-icons">credit_score</span>
+                </div>
+                <h3>اعتبارات (Credit)</h3>
+                <p>
+                    اعتبار پشتوانه دارایی، محاسبه LTV خودکار،
+                    وام‌های حقوقی و پرتفولیویی، اقساط و بازپرداخت
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon merchant">
+                    <span class="material-icons">storefront</span>
+                </div>
+                <h3>پذیرندگان (Merchant)</h3>
+                <p>
+                    شبکه خرید اعتباری، مدیریت پذیرندگان،
+                    تسویه‌حساب، کمیسیون و کش‌بک
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon platform">
+                    <span class="material-icons">settings</span>
+                </div>
+                <h3>مدیریت پلتفرم (Platform)</h3>
+                <p>
+                    تنظیمات سیستم، Feature Flags، اعلان‌ها،
+                    تیکت پشتیبانی و Multi-tenancy
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2>۷</h2>
+                <p>ماژول اصلی</p>
+            </div>
+            <div class="stat-item">
+                <h2>۴۰+</h2>
+                <p>مدل داده</p>
+            </div>
+            <div class="stat-item">
+                <h2>۱۰۰٪</h2>
+                <p>فارسی</p>
+            </div>
+            <div class="stat-item">
+                <h2>Porto</h2>
+                <p>معماری</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technical Info -->
+<section class="features" id="about">
+    <div class="container">
+        <h2 class="section-title">مشخصات فنی</h2>
+        <p class="section-subtitle">تکنولوژی‌ها و ابزارهای استفاده شده در پروژه</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>🐍 Backend</h3>
+                <p>Django 5.0 + Django REST Framework + PostgreSQL/SQLite</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏗️ Architecture</h3>
+                <p>Porto Pattern با Containers مجزا برای هر Domain</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔐 Authentication</h3>
+                <p>JWT Token + Phone Number Login + KYC System</p>
+            </div>
+            <div class="feature-card">
+                <h3>🌐 Multi-Tenant</h3>
+                <p>پشتیبانی از چند سازمان با تنظیمات و قابلیت‌های مجزا</p>
+            </div>
+            <div class="feature-card">
+                <h3>📱 API-First</h3>
+                <p>طراحی API محور برای PWA و Mobile Apps</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Admin Panel</h3>
+                <p>پنل مدیریت کامل Django با رابط کاربری فارسی</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

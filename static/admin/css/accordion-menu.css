@@ -1,0 +1,287 @@
+/**
+ * Narvest Admin - Accordion Menu
+ * Collapsible menu items with smooth animations
+ */
+
+/* ============================================
+   Accordion Menu - Sidebar
+   ============================================ */
+#nav-sidebar .module,
+.mobile-nav-body .module {
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+#nav-sidebar .module h2,
+#nav-sidebar .module caption,
+.mobile-nav-body .module h2,
+.mobile-nav-body .module caption {
+    background: #f8f9fa;
+    color: #1976d2;
+    padding: 16px 20px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e9ecef;
+    border-top: 1px solid #e9ecef;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#nav-sidebar .module h2:hover,
+.mobile-nav-body .module h2:hover {
+    background: #e9ecef;
+    color: #1565c0;
+}
+
+#nav-sidebar .module h2::after,
+.mobile-nav-body .module h2::after {
+    content: "▼";
+    font-size: 10px;
+    color: #1976d2;
+    transition: transform 0.3s;
+    margin-right: auto;
+    margin-left: 12px;
+}
+
+#nav-sidebar .module.collapsed h2::after,
+.mobile-nav-body .module.collapsed h2::after {
+    transform: rotate(-90deg);
+}
+
+#nav-sidebar .module h2:first-child,
+.mobile-nav-body .module h2:first-child {
+    border-top: none;
+}
+
+/* ============================================
+   Menu Items - Collapsible
+   ============================================ */
+#nav-sidebar .module table,
+.mobile-nav-body .module table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+#nav-sidebar .module tbody,
+.mobile-nav-body .module tbody {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+#nav-sidebar .module:not(.collapsed) tbody,
+.mobile-nav-body .module:not(.collapsed) tbody {
+    max-height: 2000px;
+    transition: max-height 0.5s ease-in;
+}
+
+#nav-sidebar .module th,
+.mobile-nav-body .module th {
+    padding: 0;
+    border: none;
+    background: transparent;
+    width: 100%;
+}
+
+#nav-sidebar .module th a,
+.mobile-nav-body .module th a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    color: #495057;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f1f3f5;
+    position: relative;
+}
+
+#nav-sidebar .module th a::before,
+.mobile-nav-body .module th a::before {
+    content: "📁";
+    font-size: 18px;
+    opacity: 0.7;
+}
+
+#nav-sidebar .module th a:hover,
+.mobile-nav-body .module th a:hover {
+    background: #f8f9fa;
+    color: #1976d2;
+    padding-right: 24px;
+}
+
+#nav-sidebar .module .current-app th a,
+.mobile-nav-body .module .current-app th a {
+    background: #e3f2fd;
+    color: #1976d2;
+    font-weight: 600;
+    border-right: 3px solid #1976d2;
+}
+
+#nav-sidebar .module td,
+.mobile-nav-body .module td {
+    padding: 0;
+    border: none;
+}
+
+#nav-sidebar .module td a,
+.mobile-nav-body .module td a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px 12px 48px;
+    color: #6c757d;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    border-bottom: 1px solid #f1f3f5;
+    position: relative;
+}
+
+#nav-sidebar .module td a::before,
+.mobile-nav-body .module td a::before {
+    content: "→";
+    position: absolute;
+    right: 20px;
+    color: #adb5bd;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+#nav-sidebar .module td a:hover,
+.mobile-nav-body .module td a:hover {
+    background: #f8f9fa;
+    color: #1976d2;
+    padding-right: 44px;
+}
+
+#nav-sidebar .module td a:hover::before,
+.mobile-nav-body .module td a:hover::before {
+    color: #1976d2;
+    transform: translateX(-4px);
+}
+
+#nav-sidebar .module .current-model td a,
+.mobile-nav-body .module .current-model td a {
+    background: #e3f2fd;
+    color: #1976d2;
+    font-weight: 500;
+    border-right: 3px solid #1976d2;
+}
+
+/* ============================================
+   Add Buttons in Menu
+   ============================================ */
+#nav-sidebar .module td a.addlink,
+.mobile-nav-body .module td a.addlink {
+    padding: 8px 16px;
+    margin: 8px 20px;
+    background: #28a745;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+    justify-content: center;
+}
+
+#nav-sidebar .module td a.addlink::before,
+.mobile-nav-body .module td a.addlink::before {
+    display: none;
+}
+
+#nav-sidebar .module td a.addlink:hover,
+.mobile-nav-body .module td a.addlink:hover {
+    background: #218838;
+    box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+    transform: translateY(-1px);
+    padding: 8px 16px;
+    padding-right: 16px;
+}
+
+#nav-sidebar .module td a.addlink::after,
+.mobile-nav-body .module td a.addlink::after {
+    content: "+";
+    font-size: 16px;
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+/* ============================================
+   Desktop Sidebar Styling
+   ============================================ */
+@media (min-width: 1025px) {
+    #nav-sidebar {
+        background: #ffffff;
+        border-left: 1px solid #e9ecef;
+        padding: 0;
+    }
+    
+    #nav-sidebar .module {
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    #nav-sidebar .module:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ============================================
+   Mobile Modal Styling
+   ============================================ */
+@media (max-width: 1024px) {
+    .mobile-nav-body .module {
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .mobile-nav-body .module:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ============================================
+   Smooth Transitions
+   ============================================ */
+#nav-sidebar .module tbody tr,
+.mobile-nav-body .module tbody tr {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+#nav-sidebar .module:not(.collapsed) tbody tr,
+.mobile-nav-body .module:not(.collapsed) tbody tr {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#nav-sidebar .module:not(.collapsed) tbody tr:nth-child(1) { transition-delay: 0.05s; }
+#nav-sidebar .module:not(.collapsed) tbody tr:nth-child(2) { transition-delay: 0.1s; }
+#nav-sidebar .module:not(.collapsed) tbody tr:nth-child(3) { transition-delay: 0.15s; }
+#nav-sidebar .module:not(.collapsed) tbody tr:nth-child(4) { transition-delay: 0.2s; }
+#nav-sidebar .module:not(.collapsed) tbody tr:nth-child(5) { transition-delay: 0.25s; }
+
+.mobile-nav-body .module:not(.collapsed) tbody tr:nth-child(1) { transition-delay: 0.05s; }
+.mobile-nav-body .module:not(.collapsed) tbody tr:nth-child(2) { transition-delay: 0.1s; }
+.mobile-nav-body .module:not(.collapsed) tbody tr:nth-child(3) { transition-delay: 0.15s; }
+.mobile-nav-body .module:not(.collapsed) tbody tr:nth-child(4) { transition-delay: 0.2s; }
+.mobile-nav-body .module:not(.collapsed) tbody tr:nth-child(5) { transition-delay: 0.25s; }
+

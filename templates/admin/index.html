@@ -1,0 +1,122 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/dashboard-system.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Dashboard Header - Stats Overview -->
+    <div class="dashboard-header">
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-label">کل کاربران</div>
+            <div class="dashboard-stat-value">
+                {{ total_users|default:"0" }}
+                <span class="dashboard-stat-trend up">12.5%</span>
+            </div>
+        </div>
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-label">تراکنش‌های امروز</div>
+            <div class="dashboard-stat-value">
+                {{ today_transactions|default:"0" }}
+                <span class="dashboard-stat-trend up">8.3%</span>
+            </div>
+        </div>
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-label">کل موجودی</div>
+            <div class="dashboard-stat-value">
+                {{ total_balance|default:"0"|floatformat:0 }} تومان
+                <span class="dashboard-stat-trend up">5.2%</span>
+            </div>
+        </div>
+        <div class="dashboard-stat-card">
+            <div class="dashboard-stat-label">درخواست‌های فعال</div>
+            <div class="dashboard-stat-value">
+                {{ active_requests|default:"0" }}
+                <span class="dashboard-stat-trend down">-2.1%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="dashboard-charts">
+        <!-- Donut Chart - Transaction Types -->
+        <div class="dashboard-chart-card">
+            <div class="dashboard-chart-title">نوع تراکنش‌ها</div>
+            <div data-chart="donut" 
+                 data-chart-data='[{"label":"پرداخت","value":450},{"label":"دریافت","value":320},{"label":"انتقال","value":180},{"label":"سایر","value":50}]'
+                 data-chart-options='{"size":200,"strokeWidth":20,"showLegend":true,"showCenter":true}'></div>
+        </div>
+
+        <!-- Donut Chart - User Status -->
+        <div class="dashboard-chart-card">
+            <div class="dashboard-chart-title">وضعیت کاربران</div>
+            <div data-chart="donut" 
+                 data-chart-data='[{"label":"فعال","value":1250},{"label":"غیرفعال","value":180},{"label":"معلق","value":45}]'
+                 data-chart-options='{"size":200,"strokeWidth":20,"showLegend":true,"showCenter":true}'></div>
+        </div>
+
+        <!-- Trend Chart - Daily Transactions -->
+        <div class="dashboard-chart-card">
+            <div class="dashboard-chart-title">روند تراکنش‌های روزانه</div>
+            <div class="dashboard-trend-container" 
+                 data-chart="trend" 
+                 data-chart-data='[{"label":"دوشنبه","value":120},{"label":"سه‌شنبه","value":145},{"label":"چهارشنبه","value":98},{"label":"پنج‌شنبه","value":167},{"label":"جمعه","value":134},{"label":"شنبه","value":189},{"label":"یکشنبه","value":156}]'
+                 data-chart-options='{"height":200,"color":"#1976d2","showArea":true}'></div>
+        </div>
+    </div>
+
+    <!-- App Modules -->
+    {% if app_list %}
+        {% for app in app_list %}
+            <div class="module">
+                <h2>
+                    <span>{{ app.name }}</span>
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>مدل</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for model in app.models %}
+                            <tr>
+                                <td>
+                                    {% if model.admin_url %}
+                                        <a href="{{ model.admin_url }}">{{ model.name }}</a>
+                                    {% else %}
+                                        {{ model.name }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if model.add_url %}
+                                        <a href="{{ model.add_url }}">اضافه کردن</a>
+                                    {% endif %}
+                                    {% if model.admin_url %}
+                                        <a href="{{ model.admin_url }}">مشاهده</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="dashboard-empty">
+            <div class="dashboard-empty-icon">📊</div>
+            <div class="dashboard-empty-title">هیچ ماژولی یافت نشد</div>
+            <div class="dashboard-empty-text">لطفاً ماژول‌های خود را در settings.py اضافه کنید</div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script src="{% static 'admin/js/dashboard-charts.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/mobile-sidebar.css' %}">
+{% endblock %}
+
+{% block nav-global %}
+{# Sidebar content will be moved to mobile nav by JavaScript #}
+{{ block.super }}
+{% endblock %}
